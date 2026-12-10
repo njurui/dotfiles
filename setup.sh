@@ -5,9 +5,9 @@ curl -fsSL https://pixi.sh/install.sh | sh
 ~/.pixi/bin/pixi global install zsh tmux nvim fzf wget git unzip ripgrep fd-find ffmpeg imagemagick nodejs python zoxide uv aria2 jq tree-sitter-cli
 
 # download vscode
-mkdir vscode
-curl -Lk 'https://code.visualstudio.com/sha/download?build=stable&os=cli-alpine-x64' --output vscode/vscode_cli.tar.gz
-tar -xzf vscode/vscode_cli.tar.gz -C vscode
+# mkdir vscode
+# curl -Lk 'https://code.visualstudio.com/sha/download?build=stable&os=cli-alpine-x64' --output vscode/vscode_cli.tar.gz
+# tar -xzf vscode/vscode_cli.tar.gz -C vscode
 
 # setup config files
 ~/.pixi/bin/git clone https://github.com/njurui/dotfiles.git ~/.config/dotfiles
