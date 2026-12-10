@@ -24,23 +24,6 @@ return {
         }
     },
     config = function()
-        vim.api.nvim_set_hl(0, "MiniStatuslineFilename", {
-            bg = "NONE",
-            ctermbg = "NONE",
-            update = true,
-        })
-        vim.api.nvim_set_hl(0, "MiniStatuslineDevinfo", {
-            bg = "NONE",
-            ctermbg = "NONE",
-            update = true,
-        })
-        vim.api.nvim_set_hl(0, "MiniStatuslineFileinfo", {
-            bg = "NONE",
-            ctermbg = "NONE",
-            update = true,
-        })
-        vim.api.nvim_set_hl(0, "NavicText", { fg = "#dddddd", bg = "NONE" })
-        vim.api.nvim_set_hl(0, "NavicSeparator", { fg = "#6c6c6c", bg = "NONE" })
         require("mini.statusline").setup({
             content = {
                 active = function()

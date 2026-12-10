@@ -113,11 +113,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         -- Highlight symbol under cursor
         if client:supports_method("textDocument/documentHighlight", bufnr) then
-            vim.cmd([[
-                hi! LspReferenceRead cterm=bold ctermbg=Grey guibg='#5C5C5C'
-                hi! LspReferenceText cterm=bold ctermbg=Grey guibg='#5C5C5C'
-                hi! LspReferenceWrite cterm=bold ctermbg=Grey guibg='#5C5C5C'
-            ]])
             local group = vim.api.nvim_create_augroup("LspDocumentHighlight", { clear = false })
             vim.api.nvim_clear_autocmds({
                 group = group,

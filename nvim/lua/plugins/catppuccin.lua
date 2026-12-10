@@ -5,7 +5,11 @@ return {
     config = function()
         require("catppuccin").setup({
             flavour = "mocha",
+            kitty = false,
             transparent_background = true,
+            float = {
+                transparent = true,
+            },
             auto_integrations = false,
             integrations = {
                 aerial = true,
@@ -56,18 +60,35 @@ return {
                     crust = "#333333",
                 },
             },
+            lsp_styles = {
+                underlines = {
+                    errors = { "undercurl" },
+                    warnings = { "undercurl" },
+                    information = { "undercurl" },
+                    hints = { "undercurl" },
+                    ok = { "undercurl" },
+                },
+            },
+            custom_highlights = {
+                -- Matches transparent_background_colors in kitty.conf.
+                CursorLine = { bg = "#212121" },
+                ColorColumn = { link = "CursorLine" },
+                CursorLineNr = { link = "CursorLine" },
+
+                MiniStatuslineFilename = { bg = "NONE", update = true },
+                MiniStatuslineDevinfo = { bg = "NONE", update = true },
+                MiniStatuslineFileinfo = { bg = "NONE", update = true },
+                NavicText = { link = "Normal" },
+                NavicSeparator = { fg = "#6c6c6c" },
+
+                MiniCompletionActiveParameter = { link = "Visual" },
+                NvimTreeDiagnosticErrorFileHL = { link = "DiagnosticError" },
+                NvimTreeDiagnosticWarnFileHL = { link = "DiagnosticWarn" },
+                NvimTreeDiagnosticInfoFileHL = { link = "DiagnosticInfo" },
+                NvimTreeDiagnosticHintFileHL = { link = "DiagnosticHint" },
+            },
         })
-        -- Fix which-key and LSP highlight problem
-        vim.cmd([[
-            autocmd ColorScheme * highlight NormalFloat guifg=none guibg=none
-            autocmd ColorScheme * highlight FloatBorder guifg=none guibg=none
-        ]])
 
         vim.cmd.colorscheme("catppuccin-nvim")
-
-        -- Set CursorLine guibg (Used together with kitty)
-        vim.api.nvim_set_hl(0, "CursorLine", { bg = "#212121" })
-        vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#212121" })
-        vim.api.nvim_set_hl(0, "CursorLineNR", { bg = "#212121" })
     end,
 }
