@@ -9,6 +9,7 @@ return {
             transparent_background = true,
             float = {
                 transparent = true,
+                solid = true,
             },
             auto_integrations = false,
             integrations = {
