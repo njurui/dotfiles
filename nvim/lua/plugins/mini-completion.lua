@@ -73,6 +73,22 @@ return {
             },
         })
 
+        vim.api.nvim_create_autocmd("LspRequest", {
+            group = vim.api.nvim_create_augroup("CopilotAcceptCompletion", { clear = true }),
+            desc = "Close the completion menu when accepting a Copilot suggestion",
+            callback = function(ev)
+                local request = ev.data.request
+                if request.method == "notifyAccepted" and request.type == "pending"
+                    and vim.lsp.get_clients({ id = ev.data.client_id, name = "copilot" })[1]
+                then
+                    MiniCompletion.stop({ "completion" })
+                    local close_menu = vim.fn.pumvisible() == 1 and "<C-x><C-z>" or ""
+                    -- Copilot schedules its edit. Apply it before the next keystroke.
+                    vim.api.nvim_feedkeys(vim.keycode(close_menu .. "<cmd>lua vim.wait(0)<cr>"), "in", false)
+                end
+            end,
+        })
+
         vim.api.nvim_create_autocmd("User", {
             pattern = {
                 "MiniCompletionWindowOpen",
@@ -130,9 +146,8 @@ return {
             end
 
             -- fallback to vim.snippet
-            if vim.snippet and vim.snippet.active({ direction = 1 }) then
-                vim.snippet.jump(1)
-                return ""
+            if vim.snippet.active({ direction = 1 }) then
+                return "<cmd>lua vim.snippet.jump(1)<cr>"
             end
 
             return "<Tab>"
@@ -144,15 +159,14 @@ return {
             end
 
             -- fallback to vim.snippet
-            if vim.snippet and vim.snippet.active({ direction = -1 }) then
-                vim.snippet.jump(-1)
-                return ""
+            if vim.snippet.active({ direction = -1 }) then
+                return "<cmd>lua vim.snippet.jump(-1)<cr>"
             end
 
             return "<S-Tab>"
         end, { expr = true, desc = "Super Shift-Tab" })
 
-        vim.keymap.set("i", "<CR>", function()
+        vim.keymap.set("i", "<cr>", function()
             if vim.fn.complete_info({ "selected" }).selected ~= -1 then
                 return "\25"
             end

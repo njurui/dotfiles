@@ -2,7 +2,7 @@ return {
     'stevearc/oil.nvim',
     dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
     keys = {
-        { "-", "<cmd>Oil<CR>", desc = "Open parent directory" },
+        { "-", "<cmd>Oil<cr>", desc = "Open parent directory" },
     },
     lazy = false,
     opts = {

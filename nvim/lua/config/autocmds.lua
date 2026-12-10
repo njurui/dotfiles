@@ -6,7 +6,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
--- Configure comment continuation for o, O and <CR>.
+-- Configure comment continuation for o, O and <cr>.
 vim.api.nvim_create_autocmd("BufEnter", {
     group = vim.api.nvim_create_augroup("NoAutoComment", { clear = true }),
     callback = function()
