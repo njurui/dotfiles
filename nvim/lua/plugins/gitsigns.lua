@@ -39,7 +39,7 @@ return {
                 else
                     gitsigns.nav_hunk("next")
                 end
-            end, { buffer = bufnr, desc = "Next hunk" })
+            end, { buf = bufnr, desc = "Next hunk" })
 
             vim.keymap.set("n", "[c", function()
                 if vim.wo.diff then
@@ -47,7 +47,7 @@ return {
                 else
                     gitsigns.nav_hunk("prev")
                 end
-            end, { buffer = bufnr, desc = "Previous hunk" })
+            end, { buf = bufnr, desc = "Previous hunk" })
         end,
     },
 }

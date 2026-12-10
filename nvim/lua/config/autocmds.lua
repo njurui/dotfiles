@@ -2,17 +2,16 @@
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = vim.api.nvim_create_augroup("HighlightYankText", { clear = true }),
     callback = function()
-        vim.hl.on_yank()
+        vim.hl.hl_op()
     end,
 })
 
--- Disable comment when enter the newline using 'o'
+-- Configure comment continuation for o, O and <CR>.
 vim.api.nvim_create_autocmd("BufEnter", {
     group = vim.api.nvim_create_augroup("NoAutoComment", { clear = true }),
     callback = function()
-        vim.opt.formatoptions = vim.opt.formatoptions
-            - "o" -- O and o, don't continue comments
-            + "r" -- But do continue when pressing enter.
+        vim.opt_local.formatoptions:remove("o")
+        vim.opt_local.formatoptions:append("r")
     end,
 })
 
@@ -20,14 +19,23 @@ vim.api.nvim_create_autocmd("BufEnter", {
 vim.api.nvim_create_autocmd({ "InsertLeave", "TextChanged", "CursorHoldI" }, {
     group = vim.api.nvim_create_augroup("AutoSave", { clear = true }),
     callback = function(ev)
-        -- Exclude oil buffers
         local buf = ev.buf
-        if vim.bo[buf].filetype == "oil" then
-            return
-        end
+        vim.schedule(function()
+            if not vim.api.nvim_buf_is_loaded(buf) then
+                return
+            end
 
-        vim.schedule(function() -- Must use vim.schedule to complete write
-            vim.cmd("silent! write")
+            local opts = vim.bo[buf]
+            if not opts.modified or vim.api.nvim_buf_get_name(buf) == "" then
+                return
+            end
+            if opts.buftype ~= "" or opts.filetype == "oil" or opts.readonly or not opts.modifiable then
+                return
+            end
+
+            vim.api.nvim_buf_call(buf, function()
+                vim.cmd("silent update")
+            end)
         end)
     end,
 })
@@ -83,20 +91,20 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end
 
         -- Keymap
-        -- vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = bufnr, desc = "vim.lsp.buf.definition()" })
-        -- vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { buffer = bufnr, desc = "vim.lsp.buf.implementation()" })
-        -- vim.keymap.set("n", "gr", vim.lsp.buf.references, { buffer = bufnr, desc = "vim.lsp.buf.references()" })
-        -- vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = bufnr, desc = "vim.lsp.buf.declaration()" })
-        vim.keymap.set("n", "gl", vim.diagnostic.open_float, { buffer = bufnr, desc = "vim.diagnostic.open_float()" })
-        vim.keymap.set("n", "gK", vim.lsp.buf.signature_help, { buffer = bufnr, desc = "vim.lsp.buf.signature_help()" })
+        -- vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buf = bufnr, desc = "vim.lsp.buf.definition()" })
+        -- vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { buf = bufnr, desc = "vim.lsp.buf.implementation()" })
+        -- vim.keymap.set("n", "gr", vim.lsp.buf.references, { buf = bufnr, desc = "vim.lsp.buf.references()" })
+        -- vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buf = bufnr, desc = "vim.lsp.buf.declaration()" })
+        vim.keymap.set("n", "gl", vim.diagnostic.open_float, { buf = bufnr, desc = "vim.diagnostic.open_float()" })
+        vim.keymap.set("n", "gK", vim.lsp.buf.signature_help, { buf = bufnr, desc = "vim.lsp.buf.signature_help()" })
 
-        -- vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = bufnr, desc = "vim.lsp.buf.hover()" })
+        -- vim.keymap.set("n", "K", vim.lsp.buf.hover, { buf = bufnr, desc = "vim.lsp.buf.hover()" })
 
         -- vim.keymap.set("n", "<leader>f", function()
         --     vim.lsp.buf.format({ async = true })
-        -- end, { buffer = bufnr, desc = "vim.lsp.buf.format()" })
-        -- vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { buffer = bufnr, desc = "vim.lsp.buf.rename()" })
-        -- vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { buffer = bufnr, desc = "vim.lsp.buf.code_action()" })
+        -- end, { buf = bufnr, desc = "vim.lsp.buf.format()" })
+        -- vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { buf = bufnr, desc = "vim.lsp.buf.rename()" })
+        -- vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { buf = bufnr, desc = "vim.lsp.buf.code_action()" })
 
         -- Highlight symbol under cursor
         if client:supports_method("textDocument/documentHighlight", bufnr) then
@@ -108,16 +116,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
             local group = vim.api.nvim_create_augroup("LspDocumentHighlight", { clear = false })
             vim.api.nvim_clear_autocmds({
                 group = group,
-                buffer = bufnr,
+                buf = bufnr,
             })
             vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
                 group = group,
-                buffer = bufnr,
+                buf = bufnr,
                 callback = vim.lsp.buf.document_highlight,
             })
             vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
                 group = group,
-                buffer = bufnr,
+                buf = bufnr,
                 callback = vim.lsp.buf.clear_references,
             })
         end
@@ -135,7 +143,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         -- Show line diagnostics automatically in hover window
         -- vim.api.nvim_create_autocmd("CursorHold", {
-        --     buffer = bufnr,
+        --     buf = bufnr,
         --     callback = function()
         --         vim.diagnostic.open_float(nil, {
         --             focusable = false,
