@@ -66,15 +66,20 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
 vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("Treesitter", { clear = true }),
     callback = function(ev)
-        local ft = vim.bo[ev.buf].filetype
-        local lang = vim.treesitter.language.get_lang(ft)
-        if not lang then
+        local parser = vim.treesitter.get_parser(ev.buf)
+        if not parser then
             return
         end
 
-        -- Treesitter Folding
-        vim.wo[0][0].foldmethod = 'expr'
-        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        vim.treesitter.start(ev.buf)
+        local win = vim.wo[0][0]
+        if win.foldexpr ~= "v:lua.vim.lsp.foldexpr()" then
+            win.foldmethod = "expr"
+            win.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+        end
+        if vim.treesitter.query.get(parser:lang(), "indents") then
+            vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
     end,
 })
 
