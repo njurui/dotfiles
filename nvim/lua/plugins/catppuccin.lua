@@ -6,10 +6,20 @@ return {
         require("catppuccin").setup({
             flavour = "mocha",
             transparent_background = true,
-            auto_integrations = true,
+            auto_integrations = false,
             integrations = {
-                -- mini.completion uses these groups for LSP kind icons.
-                cmp = true,
+                aerial = true,
+                cmp = true, -- mini.completion uses this for LSP kind icons.
+                fidget = true,
+                fzf = true,
+                gitsigns = true,
+                mason = true,
+                mini = { enabled = true },
+                navic = { enabled = true },
+                nvim_surround = true,
+                nvimtree = true,
+                treesitter_context = true,
+                which_key = true,
             },
             color_overrides = {
                 mocha = {
