@@ -29,7 +29,7 @@ vim.opt.fillchars:append({
 })
 
 -- Right-side reference line
-vim.opt.colorcolumn = "160"
+-- vim.opt.colorcolumn = "160"
 
 -- Mouse support
 vim.opt.mouse = "a"
