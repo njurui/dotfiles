@@ -17,6 +17,6 @@ ohmyzsh/ohmyzsh path:plugins/python
 ohmyzsh/ohmyzsh path:plugins/extract
 ohmyzsh/ohmyzsh path:plugins/gnu-utils
 
-# Other Fish-like features
-zsh-users/zsh-syntax-highlighting
+# Fish-like features
 zsh-users/zsh-autosuggestions
+zsh-users/zsh-syntax-highlighting

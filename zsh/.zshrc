@@ -18,12 +18,18 @@ fi
 # Ensure path arrays do not contain duplicates.
 typeset -gU PATH path FPATH fpath
 
+# Allow comments in interactive commands.
+setopt INTERACTIVE_COMMENTS
+
 # Editor
 export EDITOR=nvim
 export VISUAL=nvim
 
 # Force emacs keybinding due to vi in editor
 bindkey -e
+
+# Treat punctuation as word boundaries when moving or deleting words.
+WORDCHARS=''
 
 # History
 HISTFILE="$HOME/.zsh_history"
