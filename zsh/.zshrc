@@ -67,6 +67,7 @@ unset LS_COLORS
 (($+commands[zoxide])) && eval "$(zoxide init zsh)"
 
 # fzf
+zstyle ':fzf-tab:*' fzf-flags -i
 (($+commands[fzf])) && source <(fzf --zsh)
 
 # kitty
